@@ -31,11 +31,17 @@ A workflow should be formulated as an action such as "Adding unit tests to your 
 
 Workflows have a strong-focus on getting things done. The idea being by the time someone finishes reading a workflow they're mostly prepared to do it themselves. This means including build information (dune files), providing minimal examples, although they should be realistic and contain useful, real-world information. For example consider using `Ppxlib.metaquot` -- telling users about `[%expr fun x -> x]` is good but doesn't place it in a real-world context where it is useful. Making the link between the existence of a feature of a tool or platform and a use-case should be explicit. 
 
-Should versioning of tools and libraries be a feature of a workflow page, should it incorporate this meta-data?
+> Should versioning of tools and libraries be a feature of a workflow page, should it incorporate this meta-data?
+
+
 
 ### Maintenance 
 
 Bit-rot is a thing. In order for the workflows and examples to maintain up to date most code examples should be built in an examples folder or be snippets for `mdx` to evaluate. One problems is versioning -- I think that the Explore repo explicitly depending on versions of different tools works i.e. a big `explore.opam` file. Maybe duniverse vendoring could work here à la (I think) RWO.
+
+> How to handle versioning -- should explore contain all the dependencies for the example repos? Should they be vendored?
+
+In terms of additional content or prior reading, workflows should provide links to good resources where prior reading is a must. A small introduction and refresher would be ideal with links to more if readers are curious. The PPX workflow is a good example where knowledge of the OCaml `Parsetree` is absolutely necessary so it contains a quick starter on that before pointing to more resources, the compiler etc. 
 
 ## Platform
 
