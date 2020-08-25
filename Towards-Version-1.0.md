@@ -47,5 +47,71 @@ In terms of additional content or prior reading, workflows should provide links 
 
 The platform represents the basic ingredients for many workflows and OCaml projects in general. Explore OCaml can give detailed information about each of them and act as a centralised source for answering questions like "What is the OCaml Platform" and "What is the future of the OCaml Platform". It can also integrate meta-information like licensing, current version etc.
 
+## Implementation Details 
 
+Workflows, users, libraries and tools are all collections. They share many similar concepts like relations between collections, producing an HTML page etc. but at the same time they have differing frontmatter. This should be, in a sense, type-checked. The `explore build` command should be able to give good errors for when a collection (described in markdown) in malformed. Here is what I envisage: 
 
+```markdown
+---
+title: Adding Unit tests to your Project
+date: 2020-08-05 09:10:42
+authors:
+  - Patrick Ferris
+description: Write tests to check the functionality of your code using Alcotest
+tools:
+  - Dune
+libraries:
+  - Alcotest
+---
+Content...
+```
+
+This would then be described by the following OCaml type and maybe using [`ppx_deriving_yaml`](https://github.com/patricoferris/ppx_deriving_yaml) we can get `of_yaml` functions. 
+
+```ocaml
+type workflow = {
+  title: string;
+  date: string;
+  authors: string list; 
+  description: string; 
+  tools: string list;
+  libraries: string list;
+  body: string 
+} [@@deriving yaml]
+```
+
+When reading files using `Jekyll_format` the `of_yaml` function can be used to create these types and can raise errors if it returns ``Error (`Msg ...)``. This means we can catch at build-time malformed collection entries and also makes accessing/manipulating collection data easier. 
+
+### Describing Relations 
+
+As previously mentioned, workflows are the corner stone of the site having users, libraries and tools related to them. However, the actual `(workflow, user)` relation is specified in the `user`. This adds some overhead to creating a new workflow i.e. you will have to modify multiple users to relate the workflow to them, but this allows the added benefit that we can impose an ordering on the workflows on a per-user basis. 
+
+The relations are described by `string list`s -- all collections items **must have a title** as this is what is used for building the relation. Concretely, if the title is `Adding unit tests` then in a given user I should have: 
+
+```
+workflows: 
+  - Adding unit tests
+```
+
+This is a little brittle, but `explore build` could give some useful errors when no matches are found. 
+
+## Make Content Adding Easy
+
+One large goal is to make adding content easy. The original plan, and currently still a working feature, is using Netlify CMS. This allows users to access a portal which describes the layout of a given collection item helping prevent the malformation problem. It would also mean no coding would be required, you don't even need to know how git works. 
+
+Unfortunately, with using MDX and specifying the workflows relation in a separate user this makes the Netlify CMS solution not as viable (you can't check code or edit multiple files in a single PR). A halfway house solution is to provide more tools from the Explore CLI to make writing the workflows easier, for example here are some nice ideas: 
+
+```
+explore new <workflow|user|...> : adds a new complete template for any collection with pre-filled frontmatter.
+explore time : prints the time format of `now` to the terminal (maybe specify file to update time automatically?)
+explore lint <type> <file> : instead of failing at build-time, you could explicitly lint a given collection item specifying the type of collection it is.  
+```
+
+## Moonshot Ideas 🌙
+
+What follows are some ideas for future iterations of explore. 
+
+ - Self-host the site say on a MirageOS Unikernel. This would (1) be very cool and offer a nice, non-trivial example of using Mirage (always a win) and (2) open the doors to lots of possibilities and flexibility from a "backend" point-of-view including: 
+    + Use Irmin + Git to synchronise content and rebuild using Github Actions.
+    + Periodically inspect updated times of workflows, if a certain amount of time has elapsed email someone!
+    + Similar to the last one, if we include versions of libraries we could periodically check opam for the latest and report when say a major version change takes place.  
