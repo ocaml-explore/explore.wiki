@@ -1,4 +1,4 @@
-This page seeks to layout the roadmap towards a version 1.0 of the Explore OCaml site. 
+This page seeks to layout the roadmap towards a version 1.0 of the Explore OCaml site. The TL;DR is the site is in good shape now but could benefit from stronger assertions on collection data structures, better tooling for users to create workflows and ultimately (though perhaps not for V1.0) greater automation of tasks (are workflows up to date, new versions of the platform tools etc.)
 
 ## Principles 
 
@@ -109,13 +109,80 @@ explore time : prints the time format of `now` to the terminal (maybe specify fi
 explore lint <type> <file> : instead of failing at build-time, you could explicitly lint a given collection item specifying the type of collection it is.  
 ```
 
+## Collection Schema
+
+What follows are proposed schemas for the collections presented as OCaml types. Note, any `'a list` are inherently optional so the implementation should treat missing properties that would otherwise generate a list as being `[]`.
+
+### Workflow 
+
+```ocaml
+type workflow = {
+  title: string;
+  date: string;
+  authors: string list; 
+  description: string; 
+  tools: string list;
+  libraries: string list;
+  resources: resource list 
+  body: string 
+} and resource = {
+  title: string;
+  description: string;
+  url: string option; 
+}
+```
+
+A resource is an external source of information. 
+
+### User 
+
+```ocaml
+type user = {
+  title: string;
+  date: string;
+  description: string; 
+  workflows: string list; 
+  body: string 
+}
+```
+
+### Platform Tool
+
+```
+type tool = {
+  title: string;
+  repo: Uri.t;
+  license: license;
+  latest_version: int * int * int 
+  date: string;
+  description: string; 
+  body: string 
+} and license = [`MIT of string | ...] 
+```
+
+The license field can contain links to more information about that particular license. 
+
+### Library 
+
+```
+type tool = {
+  title: string;
+  repo: Uri.t;
+  license: license;
+  latest_version: int * int * int 
+  date: string;
+  description: string; 
+  body: string 
+} and license = [`MIT of string | ...] 
+```
+
 ## Moonshot Ideas 🌙
 
 What follows are some ideas for future iterations of explore. 
 
  - Self-host the site say on a MirageOS Unikernel. This would (1) be very cool and offer a nice, non-trivial example of using Mirage (always a win) and (2) open the doors to lots of possibilities and flexibility from a "backend" point-of-view including: 
     + Use Irmin + Git to synchronise content and rebuild using Github Actions.
-    + Periodically inspect updated times of workflows, if a certain amount of time has elapsed email someone!
+    + Periodically inspect updated times of workflows, if a certain amount of time has elapsed email someone or automatically create github issues 🚀 
     + Similar to the last one, if we include versions of libraries we could periodically check opam for the latest and report when say a major version change takes place.  
  - Build-time accessibility checker. There is already a small check over the Omd AST that headings are "well-nested" (helps access and for the ToC) but there are **many** more checks that could be done especially over the Tyxml.HTML AST before printing the documents to file. Things like: 
     + `alt` tags for images
