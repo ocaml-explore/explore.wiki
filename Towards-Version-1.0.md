@@ -115,3 +115,8 @@ What follows are some ideas for future iterations of explore.
     + Use Irmin + Git to synchronise content and rebuild using Github Actions.
     + Periodically inspect updated times of workflows, if a certain amount of time has elapsed email someone!
     + Similar to the last one, if we include versions of libraries we could periodically check opam for the latest and report when say a major version change takes place.  
+ - Build-time accessibility checker. There is already a small check over the Omd AST that headings are "well-nested" (helps access and for the ToC) but there are **many** more checks that could be done especially over the Tyxml.HTML AST before printing the documents to file. Things like: 
+    + `alt` tags for images
+    + `roles` for elements which are navigable say a `div` with a `tabindex`. 
+    + Warnings/User-advice mode for suggesting non-checkable things like: if there is an embedded video, does it have good captions? 
+
