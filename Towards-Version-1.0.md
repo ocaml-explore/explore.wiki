@@ -47,6 +47,8 @@ In terms of additional content or prior reading, workflows should provide links 
 
 The platform represents the basic ingredients for many workflows and OCaml projects in general. Explore OCaml can give detailed information about each of them and act as a centralised source for answering questions like "What is the OCaml Platform" and "What is the future of the OCaml Platform". It can also integrate meta-information like licensing, current version etc.
 
+> This might suffer from the same problems of maintenance. Maybe, in the future, this could be automated though opam/github api?
+
 ## Implementation Details 
 
 Workflows, users, libraries and tools are all collections. They share many similar concepts like relations between collections, producing an HTML page etc. but at the same time they have differing frontmatter. This should be, in a sense, type-checked. The `explore build` command should be able to give good errors for when a collection (described in markdown) in malformed. Here is what I envisage: 
