@@ -1,5 +1,12 @@
 *Some notes and integration-related ideas about bringing more of the information about the OCaml Platform into the site. Most of the information is taken directly from @avsm's great talk at the OCaml Workshop (ICFP2020) which can be viewed [here](https://www.youtube.com/watch?v=E8T_4zqWmq8).*
 
+## Problems
+
+The site as is, is starting to get quite full of information. Parsing this as a user is becoming difficult. A good example is the number of "related workflows" that a Library Author [has to parse to find the one they want](https://ocaml-explore.netlify.app/users/library-author/). To tackle this problem I think more meta-data can be used to segment long lists of information (like [tools](https://ocaml-explore.netlify.app/platform/) or the aforementioned workflows). For example:
+
+- Platform tools can be segmented by their lifecycle (incubate, active, sustain and deprecate)
+- Workflows are trickier but there are some that could be grouped together -- documenting, publishing and releasing all fit semantically together for example. 
+
 ## Principles for Acceptance 
 
 The OCaml Platform at this stage focuses on tools that enable and empower developers. What follows is the loose set of principles that platform tools should have, but are not strictly required. 
